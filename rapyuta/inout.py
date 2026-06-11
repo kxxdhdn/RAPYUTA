@@ -14,14 +14,20 @@ Input & Output
 
 """
 
-import sys, os, logging
-## Hide FITSFixedWarning:
+import sys, os
+import warnings
+## Suppress specific astropy WCS warnings about SCAMP distortion
 ## Removed redundant SCAMP distortion parameters
 ## because SIP parameters are also present [astropy.wcs.wcs]
-logging.disable(sys.maxsize)
+from astropy.io.fits import FITSFixedWarning
+warnings.filterwarnings(
+    "ignore",
+    message=".*Removed redundant SCAMP distortion parameters.*",
+    category=FITSFixedWarning,
+    module="astropy.wcs",
+)
 
 from pathlib import Path
-import warnings
 
 import numpy as np
 from astropy.io import fits, registry

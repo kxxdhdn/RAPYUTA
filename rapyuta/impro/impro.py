@@ -166,8 +166,6 @@ class iptg(improve):
         ## Recover new NaN pixels with zeros
         mask_recover = np.logical_and(np.isnan(self.images), ~mask_nan)
         self.images[mask_recover] = 0
-        
-    return self.images
 
 class islice(improve):
     '''
@@ -1142,7 +1140,7 @@ def wmask(filIN, filOUT=None):
     data_new    new fits data
     wave_new    new fits wave
     '''
-    pass
+    raise NotImplementedError("wmask is not yet implemented")
 
 def wclean(filIN, cmod='eq', cfile=None,
            wmod=0, filOUT=None, verbose=False):
@@ -1276,7 +1274,7 @@ def wclean(filIN, cmod='eq', cfile=None,
     if filOUT is not None:
         # comment = 'Wavelength removal info in _wclean_info.csv'
         IO.write_fits(filOUT, header=hdr, data=data_new,
-                      wave=wave_new, wmod=self.wmod, filext=self.filext) # hdr auto changed
+                      wave=wave_new, wmod=0, filext=fitsext) # hdr auto changed
         
         ## Write csv file
         wlist = []
@@ -1380,7 +1378,7 @@ def concatenate(flist, filOUT=None, comment=None,
     ## Keep all wavelengths and sort them in ascending order
     if wsort==True:
         for f in flist:
-            ds = IO.read_fits(f)
+            fi = IO.read_fits(f)
             data.append(fi.data)
             wave.append(fi.wave)
             ## If one fragment all NaN, mask
@@ -1455,7 +1453,7 @@ def concatenate(flist, filOUT=None, comment=None,
     ## Write FITS file
     if filOUT is not None:
         IO.write_fits(filOUT, header=hdr, data=data,
-                      wave=wave, wmod=self.wmod, filext=self.filext,
+                      wave=wave, wmod=0, filext=fitsext,
                       COMMENT=comment)
 
     return ds

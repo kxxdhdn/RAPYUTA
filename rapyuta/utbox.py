@@ -467,10 +467,10 @@ def is_different_value(iterable, i, j):
     '''
     The guru way to stop a for loop
 
+    Raises:
+        NotImplementedError: This function is not yet implemented.
     '''
-    # value = iterable[i][j]
-    # return  any(any((cell != value for cell in col)) for col in iterable)
-    pass
+    raise NotImplementedError("is_different_value is not yet implemented")
 
 ## [Toggle] http://blog.nextgenetics.net/?e=102
 ## https://stackoverflow.com/questions/33159518/collapse-cell-in-jupyter-notebook

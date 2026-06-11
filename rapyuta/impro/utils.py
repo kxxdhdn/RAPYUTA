@@ -61,7 +61,7 @@ class improve:
         self.verbose = verbose
         self.filext = filext
         self.instr = instr
-        self.instr_auto = self.instr_auto
+        self.instr_auto = instr_auto
 
         ## Default initialization
         self.unc = None
@@ -242,7 +242,7 @@ class improve:
             print(f'Raw size (pix): {self.Nx} * {self.Ny}')
 
     def BGunc(self, filOUT=None, filWGT=None, wfac=1.,
-              BG_images=None, BG_weight=None, fill_zeros=np.nan
+              BG_images=None, BG_weight=None, fill_zeros=np.nan,
               filext=fitsext):
         '''
         Estimate uncertainties from the background map
@@ -1246,5 +1246,9 @@ class improve:
                 
     def mask(self):
         '''
+        Mask data
+
+        Raises:
+            NotImplementedError: This method is not yet implemented.
         '''
-        pass
+        raise NotImplementedError("improve.mask is not yet implemented")
